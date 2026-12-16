@@ -2,7 +2,7 @@
 layout: project
 title: "RRT Planner Enhancement Benchmark"
 category_label: Motion planning · Benchmark study
-description: "I extended my single-tree RRT planner with extra search trees, biased sampling, and new node-expansion rules, then tested nine variants across five environments with ten seeds each. The 450 runs showed which changes helped, which ones failed completely, and which combination solved every environment."
+description: "I compared nine RRT variants across five environments with ten seeds each. Seven planners solved all 50 of their trials. The two that missed goals both favored corridor sampling."
 timeline: "Spring 2026"
 tags: [Python, NumPy, Matplotlib, RRT, RRT-Connect, Sampling Strategies, Benchmark Design, Configuration Space]
 hero_image: /assets/rrt_e5_combined_v2.png
@@ -34,7 +34,7 @@ I made five test environments to target different ways the planner could fail: E
 <div class="metric-grid">
   <div class="metric"><strong>450</strong><span>seeded runs</span></div>
   <div class="metric"><strong>9 × 5</strong><span>algorithms × environments</span></div>
-  <div class="metric"><strong>100%</strong><span>success on all five environments for the final combined planner</span></div>
+  <div class="metric"><strong>50/50</strong><span>successful runs for the selected variant across five environments with ten seeds each</span></div>
 </div>
 
 <figure class="figure-single">
@@ -100,7 +100,7 @@ The first combined planner was chosen before running any benchmarks. I picked th
   <figcaption>E2 corridors with the first combined planner. Even in this successful run it needed 1,500 nodes, more than three times the baseline's average of 422.</figcaption>
 </figure>
 
-For the second combined planner, I used the per-category results to choose each part. Each enhancement had to meet three conditions: it could not lower the success rate, it had to keep the whole workspace reachable by the sampler, and it could only add a small amount of cost per iteration. This led to two trees, obstacle-aware sampling, and Voronoi-bias expansion. The revised planner reached 100% success on all five environments. It used the fewest tree nodes of any planner in three of the five environments (108, 321, and 544 nodes in E1, E2, and E5), and it was the fastest planner in the sparse environment. Its smoothed paths were the shortest in the maze and the bug-trap and within about 2% of the shortest path in the other environments. The one drawback was the maze, where it took about 1.5× the baseline's runtime. This comes from the bidirectional search, which had the same issue on its own.
+For the second combined planner, I used the per-category results to choose each part. Each enhancement had to meet three conditions: it could not lower the success rate, it had to keep the whole workspace reachable by the sampler, and it could only add a small amount of cost per iteration. This led to two trees, obstacle-aware sampling, and Voronoi-bias expansion. The revised planner solved all 50 of its trials. It used the fewest tree nodes of any planner in three of the five environments (108, 321, and 544 nodes in E1, E2, and E5), and it was the fastest planner in the sparse environment. Its smoothed paths were the shortest in the maze and the bug-trap and within about 2% of the shortest path in the other environments. The one drawback was the maze, where it took about 1.5× the baseline's runtime. This comes from the bidirectional search, which had the same issue on its own.
 
 <div class="figure-grid">
   <figure>

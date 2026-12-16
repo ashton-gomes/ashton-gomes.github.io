@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 282" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#172639" role="img" aria-labelledby="title desc">
+  <title id="title">Moment balance about the inboard pivot</title>
+  <desc id="desc">The magnitude of the vertical shock force times b equals the magnitude of the vertical joint force times a. The distances are horizontal.</desc>
+  <rect width="550" height="282" fill="#f4f7fa"/>
+  <path d="M55 101H477" stroke="#172639" stroke-width="10"/>
+  <g fill="white" stroke="#172639" stroke-width="4">
+    <circle cx="55" cy="101" r="9"/>
+    <circle cx="316" cy="101" r="9"/>
+    <circle cx="477" cy="101" r="9"/>
+  </g>
+  <path d="M316 18V86M308 73L316 86L324 73M477 86V18M469 31L477 18L485 31" fill="none" stroke="#164f9d" stroke-width="4"/>
+  <g fill="#164f9d" font-weight="600" font-size="22">
+    <text x="264" y="55">F<tspan dy="5" font-size="16">s,y</tspan></text>
+    <text x="425" y="55">F<tspan dy="5" font-size="16">j,y</tspan></text>
+  </g>
+  <g text-anchor="middle">
+    <text x="55" y="135">Pivot</text>
+    <text x="316" y="135">Shock eye</text>
+    <text x="477" y="135">Joint</text>
+    <path d="M55 164H170M200 164H316M55 155V173M316 155V173M55 203H251M281 203H477M55 194V212M477 194V212" fill="none" stroke="#708599" stroke-width="2"/>
+    <text x="185" y="170">b</text>
+    <text x="266" y="209">a</text>
+    <text x="275" y="254" font-size="23" font-weight="600">F<tspan dy="5" font-size="16">s,y</tspan><tspan dy="-5"> × b = F</tspan><tspan dy="5" font-size="16">j,y</tspan><tspan dy="-5"> × a</tspan></text>
+  </g>
+</svg>

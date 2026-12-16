@@ -4,24 +4,24 @@
 - title: "Screw-Motion Planner for a 7-DOF Kinova Gen3"
   section: research
   label: "Graduate research · Jan 2026 – present"
-  description: "A C++ planner where each RRT edge is a dual-quaternion screw motion (ScLERP) that is tracked in joint space with resolved-motion rate control. I wrote the algebra, kinematics, and search from scratch, and every path in the 5,000-trial benchmark is checked again separately in MuJoCo."
+  description: "I built a C++ planner and checked its paths independently in MuJoCo. Across 1,000 free-space trials, sampling reached more goals than a single direct motion, but intermediate joint-limit violations lowered the full pass rate."
   video: "/assets/planner_wall_hole_example_web.mp4"
   video_poster: "/assets/planner_wall_hole_example_poster.jpg"
   metrics:
     - value: "99.1%"
       label: "free-space goals reached"
+    - value: "58.6%"
+      label: "of all trials passed every check"
     - value: "108 ms"
-      label: "median planning time"
-    - value: "0"
-      label: "collisions in 4,736 reached paths"
+      label: "median planning time before validation"
   tags: ["C++17", "Eigen", "MuJoCo", "Dual Quaternions", "ScLERP", "RMRC", "RRT / RRT*"]
   url: "/projects/motion-planner.html"
   github: "https://github.com/ashton-gomes/ashton-motion-planner"
 
-- title: "Baja SAE Vehicle Dynamics"
+- title: "Baja SAE Control Arm Redesign"
   section: projects
-  label: "Stony Brook Motorsports · Team lead"
-  description: "I lead a 12-member steering, suspension, and brakes group. I built MATLAB and Python suspension models that carry the CAD hardpoints through to motion ratio, spring rates, and quarter-car damper targets, reduced the inside turning radius from 9 ft to 2 ft, and redesigned the control arms to be 0.8 lb lighter with 40% less predicted deformation. The team placed 9th overall in dynamic events."
+  label: "Stony Brook Motorsports · Vehicle Dynamics Lead"
+  description: "After a control arm fractured at competition, I modeled a new upper-arm shock mount and built a fabrication jig. The redesigned set of eight arms was an estimated 4.9 lb lighter (22%)."
   image: "/assets/bajasae_finalimage.jpg"
   image_position: "center center"
   image_fit: "contain"
@@ -31,8 +31,8 @@
 - title: "Custom Shock Dynamometer"
   section: projects
   label: "Senior design · Mechanical & mechatronics"
-  description: "A crank-driven dyno built for Stony Brook Motorsports, with a Whiffle Tree load path (FEA FoS of 3.1 for the frame and 5.8 for the Whiffle Tree), Teensy 4.1 firmware that controls a VFD over Modbus and reads a 24-bit force channel, and a Python pipeline. It produced the team's first measured damping coefficients, which showed which direction to take the shock revalving."
-  image: "/assets/shockdyno_mainimage.jpg"
+  description: "I helped build a dyno with a 4 in stroke and traced a timing drift to the gearbox ratio. After I separated data capture from live plotting, four tests each missed at most one sample in about 9,800."
+  image: "/assets/shockdyno_genesis.jpg"
   image_position: "center center"
   image_fit: "contain"
   tags: ["SolidWorks", "FEA", "Teensy 4.1", "Modbus RTU", "Python", "Fabrication"]
@@ -41,7 +41,7 @@
 - title: "Crazyflie Autonomous Arena Mission"
   section: projects
   label: "Autonomy · Ongoing project"
-  description: "A small quadrotor that crosses an unknown obstacle field, finds a raised pad using only a downward range sensor, maps its edges, and lands on it using only onboard sensing. In my best flight, it completed the full outbound mission and landed on the pad in 75 s."
+  description: "I programmed a quadrotor to avoid obstacles, map a raised pad and land using onboard sensors. My best autonomous outbound run took 75 s from takeoff to pad landing."
   image: "/assets/crazyflie_mission.svg"
   image_fit: "contain"
   tags: ["Python", "cflib", "Optical Flow", "Obstacle Avoidance", "Multithreading"]
@@ -50,7 +50,7 @@
 - title: "RRT Planner Enhancement Benchmark"
   section: projects
   label: "Motion planning · Benchmark study"
-  description: "I tested nine RRT variants across five environments with ten seeds each, for 450 runs in total. Corridor sampling failed every run on the maze and bug-trap, while a combination of bidirectional trees, obstacle-aware sampling, and Voronoi-bias expansion chosen from the results solved all five environments every time."
+  description: "I compared nine RRT variants over 450 runs. Seven variants solved all 50 trials each. My selected combination used the fewest nodes in three of five environments."
   image: "/assets/rrt_e5_combined_v2.png"
   image_fit: "contain"
   tags: ["Python", "RRT-Connect", "Sampling Strategies", "Benchmark Design"]
@@ -59,7 +59,7 @@
 - title: "Kinova Gen3 Kinematics & Trajectory Planning"
   section: projects
   label: "Robotics foundation"
-  description: "Screw axes derived from the URDF, product-of-exponentials FK checked to 10⁻¹⁴, singularity analysis, Newton–Raphson IK, and five trajectory planners, all written from first principles in Python. This work became the starting point for my C++ research planner."
+  description: "I built a Python kinematics solver and five trajectory planners. At the tested configuration, the transform difference from the URDF reference had a numerical norm on the order of 10⁻¹⁴."
   video: "/assets/Circle_Animation.mp4"
   tags: ["Python", "Screw Theory", "Inverse Kinematics", "Trajectory Planning"]
   url: "/projects/robotics.html"

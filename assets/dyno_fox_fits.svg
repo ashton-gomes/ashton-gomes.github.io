@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 392" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#40464c" role="img" aria-labelledby="title desc">
+  <title id="title">FOX 2.0 force versus shaft speed, 10 Hz drive</title>
+  <desc id="desc">Fitted curves for the December 12 runs at 12:36 and 12:43. Rebound is positive and compression negative. Both rebound knees occur near one inch per second. Dots represent median forces at peak shaft speed.</desc>
+  <rect width="620" height="392" fill="#f6f8fb"/>
+  <text x="18" y="31" font-weight="600">Force (lbf)</text>
+  <path d="M322 25h45" stroke="#2459ad" stroke-width="4"/><text x="376" y="31">Run 1</text>
+  <path d="M470 25h45" stroke="#ae4a16" stroke-width="4" stroke-dasharray="9 4"/><text x="524" y="31">Run 2</text>
+  <path d="M63 314.6H595" stroke="#d4dee8"/><text x="51" y="320.6" text-anchor="end">-40</text>
+  <path d="M63 267.8H595" stroke="#d4dee8"/><text x="51" y="273.8" text-anchor="end">-20</text>
+  <path d="M63 221H595" stroke="#8695a2"/><text x="51" y="227" text-anchor="end">0</text>
+  <path d="M63 174.2H595" stroke="#d4dee8"/><text x="51" y="180.2" text-anchor="end">20</text>
+  <path d="M63 127.4H595" stroke="#d4dee8"/><text x="51" y="133.4" text-anchor="end">40</text>
+  <path d="M63 80.6H595" stroke="#d4dee8"/><text x="51" y="86.6" text-anchor="end">60</text>
+  <path d="M63 57V327" stroke="#d4dee8"/><text x="63" y="350" text-anchor="middle">0</text>
+  <path d="M215 57V327" stroke="#d4dee8"/><text x="215" y="350" text-anchor="middle">1</text>
+  <path d="M367 57V327" stroke="#d4dee8"/><text x="367" y="350" text-anchor="middle">2</text>
+  <path d="M519 57V327" stroke="#d4dee8"/><text x="519" y="350" text-anchor="middle">3</text>
+  <polyline points="69.71,169.93 209.14,122.72 564.27,82.18" stroke="#2459ad" stroke-width="3.5" fill="none"/>
+  <circle cx="570.63" cy="86.54" r="5" fill="#2459ad" stroke="white" stroke-width="1.5"/>
+  <polyline points="70.18,270.85 223.99,295.86 546.82,294.74" stroke="#2459ad" stroke-width="3.5" fill="none"/>
+  <circle cx="552.41" cy="290.35" r="5" fill="#2459ad" stroke="white" stroke-width="1.5"/>
+  <polyline points="70,171.21 207.8,120.69 563.91,75.31" stroke="#ae4a16" stroke-width="3.5" stroke-dasharray="9 4" fill="none"/>
+  <circle cx="569.31" cy="78.83" r="5" fill="#ae4a16" stroke="white" stroke-width="1.5"/>
+  <polyline points="70.72,270.78 219.41,300.26 549.17,314.63" stroke="#ae4a16" stroke-width="3.5" stroke-dasharray="9 4" fill="none"/>
+  <circle cx="552.22" cy="311.19" r="5" fill="#ae4a16" stroke="white" stroke-width="1.5"/>
+  <text x="113" y="91" font-weight="600">Rebound</text>
+  <text x="318" y="260" font-weight="600">Compression</text>
+  <text x="329" y="380" text-anchor="middle">Shaft speed (in/s)</text>
+</svg>
