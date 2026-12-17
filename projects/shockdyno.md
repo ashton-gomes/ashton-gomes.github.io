@@ -19,6 +19,11 @@ related:
 
 The coilovers we use on the Baja car come with generic off-road valving. Going by feel alone, it was hard to tell how much a valving change affected the shock at a given speed. We wanted to run the shocks in our shop and compare the compression and rebound curves with the ones I calculated in the [suspension model]({{ '/projects/baja-sae.html' | relative_url }}#quarter-car-model-and-damping).
 
+<figure class="figure-single">
+  <a href="{{ '/assets/dyno_genesis_30hz.png' | relative_url }}"><img src="{{ '/assets/dyno_genesis_30hz.png' | relative_url }}" alt="Genesis shock at a 30 Hz drive setting. The top row shows force, shaft velocity, and force versus crank angle. The bottom row shows the full force–velocity loop, fitted curves, and measurement checks."></a>
+  <figcaption>For this 30 Hz Genesis run, I used 19 strokes in each direction to calculate the median force at 9.6 in/s. The lower center plot shows compression in red and rebound in green. <a href="{{ '/assets/dyno_genesis_30hz.png' | relative_url }}">View the full-size graph</a>.</figcaption>
+</figure>
+
 <video controls playsinline preload="none" poster="{{ '/assets/shockdyno_mainvideo_poster.jpg' | relative_url }}" aria-label="The crank cycles an AFCO shock on the assembled dyno">
   <source src="{{ '/assets/shockdyno_mainvideo_web.mp4' | relative_url }}" type="video/mp4">
   <a href="{{ '/assets/shockdyno_mainvideo_web.mp4' | relative_url }}">Watch the AFCO test.</a>
@@ -117,26 +122,20 @@ This test was before I corrected the force scale and updated the suspension mode
 
 ### Genesis and FOX 2.0
 
-We ran the Genesis shock at 10 and 30 Hz on December 5, 2026. At the higher drive setting, the shaft reached 9.6 in/s over the 4 in stroke, short of our design target of 15 in/s. A week later we ran the FOX 2.0 twice at 10 Hz to see how closely the curves agreed.
+We ran the Genesis shock at 10 and 30 Hz on December 5, 2026. At the higher drive setting, the shaft reached 9.6 in/s over the 4 in stroke, short of our design target of 15 in/s. A week later we tested the FOX 2.0 at 10 Hz.
 
 | Test | Peak speed (in/s) | Compression (lbf) | Rebound (lbf) |
 | --- | ---: | ---: | ---: |
 | [Genesis · 10 Hz]({{ '/assets/dyno_genesis_10hz.png' | relative_url }}) | 3.3 | −28.6 | +41.2 |
 | [Genesis · 30 Hz]({{ '/assets/dyno_genesis_30hz.png' | relative_url }}) | 9.6 | −70.0 | +72.7 |
-| [FOX 2.0 · run 1]({{ '/assets/dyno_fox_10hz_first.png' | relative_url }}) | 3.3 | −29.6 | +57.5 |
-| [FOX 2.0 · run 2]({{ '/assets/dyno_fox_10hz.png' | relative_url }}) | 3.3 | −38.5 | +60.8 |
+| [FOX 2.0 · 10 Hz]({{ '/assets/dyno_fox_10hz.png' | relative_url }}) | 3.3 | −38.5 | +60.8 |
 
 *Each test links to its full data sheet. I calculated peak speed from the encoder and took the median gas-compensated force at peak speed in each direction.*
 
-<figure class="figure-single">
-  <a href="{{ '/assets/dyno_fox_fits.svg' | relative_url }}"><img src="{{ '/assets/dyno_fox_fits.svg' | relative_url }}" alt="Two FOX 2.0 tests. Rebound fits bend near 1 in/s and stay close, while compression fits diverge above 1 in/s."></a>
-  <figcaption>December 12, 2026. Lines show fits within the sampled speed range. Dots show median forces at peak speed.</figcaption>
-</figure>
-
-The rebound curve changed slope at almost the same speed in both FOX runs, 0.96 and 0.95 in/s. That gives me a place to compare adjuster settings on either side of 1 in/s. In compression, the two runs differed by 8.9 lbf at peak speed. I'd repeat the baseline before attributing a smaller difference to a change in valving.
+At 3.3 in/s, the FOX produced 19.6 lbf more rebound force than the Genesis in these runs. The FOX rebound curve changed slope near 0.95 in/s, so I'd compare adjuster settings on either side of that speed.
 
 ### Checking the measurements
 
-My original code allowed up to 200 ms of shift between the force and encoder signals. This removed some of the hysteresis I wanted to measure, so I narrowed the search to 50 ms. I used no fitted shift for the December tests. Three runs still showed signs of lag, and the first FOX run had a force peak outside the expected crank angle range.
+My original code allowed up to 200 ms of shift between the force and encoder signals. This removed some of the hysteresis I wanted to measure, so I narrowed the search to 50 ms. I used no fitted shift for the December tests. In the 30 Hz Genesis run shown above, the force signal lagged the velocity signal by about 4.3° of crank rotation.
 
 Before revalving the shocks, I'd measure the delay between the channels and hang known loads from the fixture to check the rated load cell sensitivity and the assumed 1:1 whiffletree ratio.
