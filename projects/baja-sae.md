@@ -1,21 +1,34 @@
 ---
 layout: project
-title: Baja SAE Control Arm Redesign
+title: Baja SAE Vehicle Dynamics
 category_label: Stony Brook Motorsports · Vehicle dynamics
-description: "For the 2025–26 Baja car, we moved the shock mounts to the upper arms and cut the estimated weight of all eight control arms by 4.9 lb (22%). I modeled the pickup locations and built an adjustable jig for fabrication."
+description: "For our 2025–26 Baja SAE car, we moved the shock mounts from the lower control arms to the uppers. I used a suspension model to choose the mount locations and built an adjustable jig so we could put them in the same place on the car."
 role: "Vehicle Dynamics Lead since June 2025"
 timeline: "Aug 2023 – Present"
 team: "12 members across suspension, steering and brakes"
 tags: [SolidWorks, MATLAB, Python, Suspension Kinematics, FEA, Jig Design, Machining, Quarter-Car Modeling]
+hero_image: /assets/bajasae_finalimage.jpg
+hero_alt: "The completed Stony Brook Motorsports Baja SAE car in the competition paddock."
+hero_caption: "Our Baja SAE car in the paddock at competition."
 related:
   - title: "Shock dynamometer"
     url: /projects/shockdyno.html
 ---
 
+## Overview
+
+I joined Stony Brook Motorsports in August 2023 as a VIP member and later became Steering Lead and Secretary of the club. I've been the Vehicle Dynamics Lead since June 2025. I coordinate design reviews, purchasing, and shop time for the 12 of us working on the steering, suspension, and brakes.
+
+---
+
+## Control arm design
+
+When one of our control arms broke at competition in 2025, we took another look at how we mounted the shocks. On that car, the shock loaded the lower arm in bending. For the new car we moved the mount to the upper arm, used straight tubes, and reshaped the tabs to give us more room to weld.
+
 <div class="figure-grid">
   <figure>
     <img src="{{ '/assets/bajasae_92failedarm.jpg' | relative_url }}" alt="A gap in the control arm tube beside the welded junction below the spring.">
-    <figcaption><strong>2025 competition.</strong> A control arm fractured beside a welded tube junction.</figcaption>
+    <figcaption>One of our control arms fractured next to a welded joint during the 2025 competition.</figcaption>
   </figure>
   <figure>
     <div class="annotated-photo">
@@ -29,16 +42,11 @@ related:
         <text x="15" y="464">Inboard pivot</text>
       </svg>
     </div>
-    <figcaption><strong>2025–26 front-left corner.</strong> The upper arm now carries the shock reaction through a pair of tabs.</figcaption>
+    <figcaption>On the 2025–26 car, the lower eye of the shock bolts to two tabs on the upper arm.</figcaption>
   </figure>
 </div>
 
-## Where the weight came out
-
-The upper arms gained about a pound each to carry the shocks. With the pickups off the lower arms, we reduced the wall thickness of their 4130 steel tubes from 0.058–0.095 in to 0.049 in. The four lower arms shed **8.77 lb**, more than offsetting the **3.89 lb** added to the uppers.
-
-<details markdown="1">
-<summary>Control arm weights by position</summary>
+The upper arms got heavier because they now carry the shocks. That left the lower arms carrying mostly axial loads, so we could reduce the wall thickness of their 4130 tubing from 0.058–0.095 in to 0.049 in. The four uppers gained 3.89 lb, but the lowers lost 8.77 lb. Across all eight arms, we saved an estimated 4.9 lb (22%).
 
 | Position | Old (lb) | New (lb) | Change (lb) |
 | --- | ---: | ---: | ---: |
@@ -47,41 +55,38 @@ The upper arms gained about a pound each to carry the shocks. With the pickups o
 | Rear upper | 1.25 | 2.39 | +1.14 |
 | Rear lower | 4.43 | 1.90 | −2.53 |
 | One side | 10.91 | 8.47 | −2.44 |
-| **All eight arms** | **21.82** | **16.94** | **−4.88** |
+| All eight arms | 21.82 | 16.94 | −4.88 |
 
-*Totals assume matching left and right sides. I rounded the results after summing the individual weights.*
-</details>
+*I used the same weights for the left and right sides and rounded the totals after adding the individual weights.*
 
-## Choosing the shock pickup
+### Shock mount location
 
-We used straight tubes and revised the tabs for better weld access. Moving the pickup outboard allowed a softer spring but used more shock stroke per inch of wheel travel.
-
-In Python, I swept the pickup along the arm with shock length limited to **14.68–23.68 in eye to eye**. The selected front position gave **3.4 in of droop and 9.3 in of bump** in the model. Another inch outboard left about 2.5 in of droop.
-
-<figure class="figure-single">
-  <a href="{{ '/assets/baja_mount_scan.png' | relative_url }}"><img src="{{ '/assets/baja_mount_scan.png' | relative_url }}" alt="The front curve in blue shows increasing motion ratio and decreasing droop and spring rate as the pickup moves outboard."></a>
-  <figcaption>Zero marks the CAD position. I compared available droop and spring rate at each offset. Open the plot for full resolution.</figcaption>
-</figure>
-
-<details markdown="1">
-<summary>How the pickup changes leverage</summary>
+The farther out I moved the shock on the upper arm, the more it compressed for each inch of wheel travel. This let us use a softer spring for the same wheel rate, but we also ran out of shock travel sooner.
 
 <figure class="figure-single">
   <img src="{{ '/assets/baja_arm_leverage.svg' | relative_url }}" alt="A horizontal upper arm pivots inboard. The downward shock component acts at distance b and the upward joint component at distance a." loading="lazy">
   <figcaption>In this planar sketch, the vertical force components balance moments about the pivot. For a fixed joint moment, increasing b reduces the vertical force required at the shock eye. The actual arm rotates about its two inboard pivots.</figcaption>
 </figure>
-</details>
 
-## What the stress plot shows
+I moved the pickup along the arm in Python, keeping the eye-to-eye length of the shock between 14.68 and 23.68 in. The front location we chose gave us 3.4 in of droop and 9.3 in of bump in the model. Another inch outboard would have left us with about 2.5 in of droop.
+
+<figure class="figure-single">
+  <a href="{{ '/assets/baja_mount_scan.png' | relative_url }}"><img src="{{ '/assets/baja_mount_scan.png' | relative_url }}" alt="The front curve in blue shows increasing motion ratio and decreasing droop and spring rate as the pickup moves outboard."></a>
+  <figcaption>Each offset is measured from the pickup location in CAD. Moving the pickup outboard increases the motion ratio and reduces the amount of droop available.</figcaption>
+</figure>
+
+### Finite element analysis
+
+I used SolidWorks to see how the shock load went through the tabs and into the upper arm. The stress peak was confined to a small area at the base of the tabs. I'd check the joint constraints and refine the mesh there before using that value to judge the strength of the arm.
 
 <figure class="figure-single">
   <a href="{{ '/assets/FEA.png' | relative_url }}"><img src="{{ '/assets/FEA.png' | relative_url }}" alt="Front-left upper arm von Mises stress in N/m², with a localized peak at the base of the shock tabs." loading="lazy"></a>
-  <figcaption>Front-left upper arm simulation. The stress concentration at the tab base is where I’d check the joint constraints and refine the mesh before drawing conclusions about strength.</figcaption>
+  <figcaption>Von Mises stress in the front-left upper control arm. The highest stresses in the model occur where the shock tabs meet the plate.</figcaption>
 </figure>
 
-## Building and checking the arms
+### Fabrication
 
-I built an adjustable aluminum plate jig to accommodate variation in plasma-cut tabs and hand-fitted tubes. We tacked the lower arm first and used it to locate the upper. **Before final welding, we checked the hardpoints against the drawings to within ±0.1 in.**
+Tolerances add up quickly with plasma-cut tabs and hand-fitted tubes, so I built an adjustable aluminum plate jig. We tacked the lower arm first and used it to locate the upper. Before final welding, we checked that the hardpoints were within ±0.1 in of the drawings.
 
 <div class="figure-grid">
   <figure>
@@ -94,66 +99,106 @@ I built an adjustable aluminum plate jig to accommodate variation in plasma-cut 
   </figure>
 </div>
 
-**Next check.** I’d survey the hardpoints after the welds cool and the arms come off the jig, then compare travel and load versus displacement with the model.
+I'd like to measure the hardpoints again once the arms cool and come off the jig, then use those dimensions to compare the model with wheel travel and load versus displacement on the car.
 
-## Correcting the spring calculation
+<div class="figure-grid">
+  <figure>
+    <a href="{{ '/assets/FullAssembly2526.jpg' | relative_url }}"><img loading="lazy" src="{{ '/assets/FullAssembly2526.jpg' | relative_url }}" alt="CAD assembly of the Baja chassis and suspension."></a>
+    <figcaption>The 2025–26 assembly in SolidWorks.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/bajasae_VD.jpg' | relative_url }}"><img loading="lazy" src="{{ '/assets/bajasae_VD.jpg' | relative_url }}" alt="Baja car assembled in the workshop."></a>
+    <figcaption>The suspension installed on the car in our shop.</figcaption>
+  </figure>
+</div>
 
-The old notebook assumed a constant front motion ratio of 0.625. I calculated the ratio from CAD as shock compression per inch of upward wheel travel. It reached **0.668 at ride height and 0.795 at full bump**. For the same spring, the squared motion ratio term at ride height was 14.2% higher than the notebook estimate.
+---
+
+## Suspension kinematics
+
+I originally wrote a double-wishbone solver in MATLAB to see how our hardpoint locations affected the suspension geometry from 5 in of droop to 10 in of bump. I replaced an approximation in the roll center calculation with a front-view construction using the instant centers. I also used the solver to place the tie rods by minimizing the change in toe from ride height, weighting bump five times as heavily as droop.
+
+<div class="figure-grid">
+  <figure>
+    <a href="{{ '/assets/suspension_geometry.jpg' | relative_url }}"><img loading="lazy" src="{{ '/assets/suspension_geometry.jpg' | relative_url }}" alt="Front view of the suspension geometry."></a>
+    <figcaption>I used the front view of the upper and lower arms to locate the instant center on each side of the car.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/baja_kinematic_curves.png' | relative_url }}"><img loading="lazy" src="{{ '/assets/baja_kinematic_curves.png' | relative_url }}" alt="Suspension kinematics plotted against wheel travel."></a>
+    <figcaption>The kinematic curves show how the suspension geometry changes as the wheel moves through bump and droop.</figcaption>
+  </figure>
+</div>
+
+The spring calculations were still in a separate notebook that assumed a constant motion ratio. To use the same hardpoints for both calculations, I built a Python model of the front and rear corners. It holds five link lengths fixed and moves the wheel in 0.05 in increments until the shock reaches either end of its stroke.
+
+The link lengths closed to within about 4 × 10⁻¹³ in, but when I watched the suspension cycle, the shock was extending as the wheel went into bump. I traced that back to a mismatch in the coordinates I had taken from CAD.
+
+<video controls muted playsinline preload="none" poster="{{ '/assets/baja_corner_motion_poster.jpg' | relative_url }}" aria-label="Front corner moving through bump and droop with live camber and motion ratio curves">
+  <source src="{{ '/assets/baja_corner_motion.mp4' | relative_url }}" type="video/mp4">
+</video>
+
+### Motion ratio and spring selection
+
+I calculated motion ratio as the amount the shock compresses per inch of upward wheel travel. The notebook used 0.625 for the front, whereas the model gave 0.668 at ride height and 0.795 at full bump. Since the spring rate is multiplied by the square of the motion ratio, that part of the wheel rate was already 14.2% higher at ride height than I had estimated.
 
 <figure class="figure-single">
   <a href="{{ '/assets/baja_motion_ratio.png' | relative_url }}"><img src="{{ '/assets/baja_motion_ratio.png' | relative_url }}" alt="Shock compression and local motion ratio through travel. The front ratio rises faster in bump than the rear." loading="lazy"></a>
   <figcaption>With bump travel x and shock compression s, m = ds/dx. I included changing leverage in the wheel rate, k<sub>w</sub> = k<sub>s</sub>m² + F<sub>s</sub> dm/dx, using spring force at each position.</figcaption>
 </figure>
 
-I modeled the tire and suspension as springs in series. The installed springs put the predicted front frequency above target and the rear below it.
+I treated the tire and suspension as two springs in series to calculate the ride frequencies. With the springs we had on the car, the predicted front frequency was higher than our target and the rear was lower. I assumed a tire stiffness of 200 lbf/in, which I'd like to measure at the pressure we run on the car.
 
 | Axle | Target | Spring for target | Predicted with installed spring |
 | --- | ---: | ---: | ---: |
 | Front | 1.65 Hz | 83 lbf/in | 1.80 Hz |
 | Rear | 1.815 Hz | 132 lbf/in | 1.73 Hz |
 
-## Damping and testing
+---
 
-My quarter-car model predicted that revised damping would cut front settling time from **0.64 to 0.42 s** after a 1 in bump and reduce mean rear tire-load variation by **7.6%** across five road inputs. I’d measure tire stiffness at operating pressure to replace the 200 lbf/in estimate.
+## Quarter-car model and damping
 
-At about 3.2 in/s peak speed, the first [AFCO 63 dyno test]({{ '/projects/shockdyno.html' | relative_url }}#afco) gave low-speed fits below our original targets. I’d retest with the corrected force scale before changing valving.
+To see how the damping affected tire contact over uneven ground, I modeled the sprung and unsprung masses at each corner. I used separate slopes for compression and rebound above and below an assumed shaft speed of 3 in/s. When comparing settings, I gave tire load variation 70% of the weight and split the remaining 30% evenly between body acceleration and suspension travel.
 
-## More vehicle dynamics work
+<div class="figure-grid">
+  <figure>
+    <a href="{{ '/assets/baja_quarter_car_bump.png' | relative_url }}"><img loading="lazy" src="{{ '/assets/baja_quarter_car_bump.png' | relative_url }}" alt="Simulated response to a one-inch bump."></a>
+    <figcaption>I compared how long the front of the car took to settle after a 1 in bump.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/baja_damping_optimization.png' | relative_url }}"><img loading="lazy" src="{{ '/assets/baja_damping_optimization.png' | relative_url }}" alt="Comparison of damping settings in the quarter-car model."></a>
+    <figcaption>I ran each set of damping coefficients over the same five road inputs.</figcaption>
+  </figure>
+</div>
 
-<details markdown="1">
-<summary>Linkage geometry and bump steer</summary>
+In the model, the revised damping reduced front settling time from 0.64 to 0.42 s after a 1 in bump. At the rear, tire load variation dropped by an average of 7.6% across the five inputs. I checked the calculation with a second integrator, which gave tire forces within about 0.01 lbf of the first. The model leaves out roll, pitch, and contact with the bump stops.
 
-I wrote a MATLAB double-wishbone solver to sweep 5 in of droop to 10 in of bump. I replaced a roll-center shortcut with the front-view instant center construction and optimized tie-rod placement against toe change from ride height, weighting bump five times more than droop.
+<figure class="figure-single">
+  <a href="{{ '/assets/baja_damping_curves.png' | relative_url }}"><img loading="lazy" src="{{ '/assets/baja_damping_curves.png' | relative_url }}" alt="Target damping force versus shock shaft velocity for the front and rear shocks."></a>
+  <figcaption>These are the compression and rebound curves I would like to compare with the shocks on the dyno.</figcaption>
+</figure>
 
-[Front-view construction]({{ '/assets/suspension_geometry.jpg' | relative_url }}) · [Kinematic curves]({{ '/assets/baja_kinematic_curves.png' | relative_url }})
+The first [AFCO 63 test on our shock dynamometer]({{ '/projects/shockdyno.html' | relative_url }}#afco) reached about 3.2 in/s. The low-speed damping coefficients came out below our original targets. I've since corrected the force scale on the dyno, so I'd like to rerun that shock over a wider speed range before changing the valving.
 
-My Python solver holds five link lengths fixed and steps wheel height by 0.05 in until the shock reaches its limits. The roughly 4 × 10⁻¹³ in closure residual measures numerical error. Watching the model cycle revealed a CAD coordinate mismatch that initially made the shock extend in bump.
+---
 
-<video controls muted playsinline preload="none" poster="{{ '/assets/baja_corner_motion_poster.jpg' | relative_url }}" aria-label="Front corner moving through bump and droop with live camber and motion ratio curves">
-  <source src="{{ '/assets/baja_corner_motion.mp4' | relative_url }}" type="video/mp4">
-</video>
-</details>
+## Steering, brakes, and composites
 
-<details markdown="1">
-<summary>Quarter-car model and numerical checks</summary>
+As Steering Lead in 2023–24, I redesigned the rack and column to address binding at full lock and machined the tie rods and rod ends. On the 2025–26 car we used anti-Ackermann geometry and passive rear steer to help the car turn on loose dirt.
 
-I modeled sprung and unsprung masses with separate compression and rebound slopes on either side of an assumed 3 in/s knee. I weighted tire-load variation at 70%, body acceleration at 15% and suspension travel at 15%. An independent integrator agreed within about 0.01 lbf of tire force across the five inputs. The model omits roll, pitch and bump-stop contact.
+I also turned the bronze bushings on a manual lathe. I used a four-jaw chuck so I could dial in the part before machining it and keep the bore concentric with the outside diameter.
 
-[Simulated bump response]({{ '/assets/baja_quarter_car_bump.png' | relative_url }}) · [Damping optimization]({{ '/assets/baja_damping_optimization.png' | relative_url }}) · [Updated target curves]({{ '/assets/baja_damping_curves.png' | relative_url }})
-</details>
-
-<details markdown="1">
-<summary>Steering, machining, brakes and composites</summary>
-
-As Steering Lead in 2023–24, I redesigned the rack and column to address binding at full lock and machined the tie rods and rod ends. For 2025–26, we used anti-Ackermann geometry and passive rear steer to help the car turn on loose dirt.
-
-I turned the [bronze bushings]({{ '/assets/lathebushing.jpg' | relative_url }}) on a manual lathe, dialing in a four-jaw chuck for concentricity.
-
-<video controls muted playsinline preload="none" aria-label="Dialing in a four-jaw chuck on the lathe">
-  <source src="{{ '/assets/4%20jaw%20chuck.mp4' | relative_url }}" type="video/mp4">
+<video controls muted playsinline preload="metadata" aria-label="Dialing in a four-jaw chuck on the lathe">
+  <source src="{{ '/assets/4%20jaw%20chuck.mp4' | relative_url }}#t=0.1" type="video/mp4">
 </video>
 
-We traced inconsistent brake bias to flex in the pedal assembly using hydraulic pressure readings and revised the master cylinder mount. I also made a carbon fiber seat, using a double-fold vacuum bag to consolidate the laminate and reduce trapped air.
+<figure class="figure-single">
+  <a href="{{ '/assets/lathebushing.jpg' | relative_url }}"><img loading="lazy" src="{{ '/assets/lathebushing.jpg' | relative_url }}" alt="Bronze bushing turned on the lathe."></a>
+  <figcaption>One of the bronze bushings after turning.</figcaption>
+</figure>
 
-[Chassis CAD]({{ '/assets/FullAssembly2526.jpg' | relative_url }}) · [Workshop assembly]({{ '/assets/bajasae_VD.jpg' | relative_url }}) · [Car 92 at competition]({{ '/assets/bajasae_92.jpg' | relative_url }})
-</details>
+When we had trouble getting consistent brake bias, we used hydraulic pressure readings to trace the problem to flex in the pedal assembly and revised the master cylinder mount. I also made a carbon fiber seat for the car, using a double-fold vacuum bag to consolidate the laminate and reduce trapped air.
+
+<figure class="figure-single">
+  <a href="{{ '/assets/bajasae_92.jpg' | relative_url }}"><img loading="lazy" src="{{ '/assets/bajasae_92.jpg' | relative_url }}" alt="Stony Brook Motorsports car number 92 at competition."></a>
+  <figcaption>Car 92 at competition.</figcaption>
+</figure>

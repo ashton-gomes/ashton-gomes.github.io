@@ -32,9 +32,9 @@ The starting point was my own single-tree RRT, which uses uniform sampling with 
 I made five test environments to target different ways the planner could fail: E1 sparse, E2 narrow corridors, E3 maze, E4 cluttered, and E5 bug-trap. Nine algorithms were each run on all five environments with ten seeds, for a total of 450 runs. Every successful path was shortcut-smoothed for 300 iterations, and each run recorded success, runtime, iterations, tree nodes, and raw and smoothed path length.
 
 <div class="metric-grid">
-  <div class="metric"><strong>450</strong><span>seeded runs</span></div>
-  <div class="metric"><strong>9 × 5</strong><span>algorithms × environments</span></div>
-  <div class="metric"><strong>50/50</strong><span>successful runs for the selected variant across five environments with ten seeds each</span></div>
+  <div class="metric"><div class="metric-value">450</div><span>seeded runs</span></div>
+  <div class="metric"><div class="metric-value">9 × 5</div><span>algorithms × environments</span></div>
+  <div class="metric"><div class="metric-value">50/50</div><span>successful runs for the selected variant across five environments with ten seeds each</span></div>
 </div>
 
 <figure class="figure-single">

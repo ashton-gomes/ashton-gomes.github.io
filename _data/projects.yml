@@ -4,7 +4,7 @@
 - title: "Screw-Motion Planner for a 7-DOF Kinova Gen3"
   section: research
   label: "Graduate research · Jan 2026 – present"
-  description: "I built a C++ planner and checked its paths independently in MuJoCo. Across 1,000 free-space trials, sampling reached more goals than a single direct motion, but intermediate joint-limit violations lowered the full pass rate."
+  description: "I wrote a C++ planner that moves the Kinova arm through a series of screw motions. When I checked the paths in MuJoCo, I found that the arm could reach the right pose and still exceed a joint limit along the way."
   video: "/assets/planner_wall_hole_example_web.mp4"
   video_poster: "/assets/planner_wall_hole_example_poster.jpg"
   metrics:
@@ -18,10 +18,10 @@
   url: "/projects/motion-planner.html"
   github: "https://github.com/ashton-gomes/ashton-motion-planner"
 
-- title: "Baja SAE Control Arm Redesign"
+- title: "Baja SAE Vehicle Dynamics"
   section: projects
   label: "Stony Brook Motorsports · Vehicle Dynamics Lead"
-  description: "After a control arm fractured at competition, I modeled a new upper-arm shock mount and built a fabrication jig. The redesigned set of eight arms was an estimated 4.9 lb lighter (22%)."
+  description: "I lead a group of 12 working on the steering, suspension, and brakes for our Baja car. Moving the shocks to the upper control arms let us use thinner tubing on the lowers, saving an estimated 4.9 lb (22%) across all eight arms."
   image: "/assets/bajasae_finalimage.jpg"
   image_position: "center center"
   image_fit: "contain"
@@ -31,7 +31,7 @@
 - title: "Custom Shock Dynamometer"
   section: projects
   label: "Senior design · Mechanical & mechatronics"
-  description: "I helped build a dyno with a 4 in stroke and traced a timing drift to the gearbox ratio. After I separated data capture from live plotting, four tests each missed at most one sample in about 9,800."
+  description: "We built a dynamometer so we could compare the shocks on our Baja car at the same shaft speed. I helped design the mechanism and wrote the software we used to plot compression and rebound forces for the AFCO, Genesis, and FOX shocks."
   image: "/assets/shockdyno_genesis.jpg"
   image_position: "center center"
   image_fit: "contain"
@@ -41,7 +41,7 @@
 - title: "Crazyflie Autonomous Arena Mission"
   section: projects
   label: "Autonomy · Ongoing project"
-  description: "I programmed a quadrotor to avoid obstacles, map a raised pad and land using onboard sensors. My best autonomous outbound run took 75 s from takeoff to pad landing."
+  description: "I programmed a small quadrotor to fly through an unfamiliar obstacle course and find a raised landing pad using only its onboard sensors. On my best run it took 75 seconds from takeoff to landing on the pad."
   image: "/assets/crazyflie_mission.svg"
   image_fit: "contain"
   tags: ["Python", "cflib", "Optical Flow", "Obstacle Avoidance", "Multithreading"]
@@ -50,7 +50,7 @@
 - title: "RRT Planner Enhancement Benchmark"
   section: projects
   label: "Motion planning · Benchmark study"
-  description: "I compared nine RRT variants over 450 runs. Seven variants solved all 50 trials each. My selected combination used the fewest nodes in three of five environments."
+  description: "I tested nine variations of the RRT planner in five environments to see which changes helped it find a path. Seven solved all 50 of their trials, but both planners that favored corridor sampling had trouble in the maze and the bug trap."
   image: "/assets/rrt_e5_combined_v2.png"
   image_fit: "contain"
   tags: ["Python", "RRT-Connect", "Sampling Strategies", "Benchmark Design"]
@@ -59,7 +59,7 @@
 - title: "Kinova Gen3 Kinematics & Trajectory Planning"
   section: projects
   label: "Robotics foundation"
-  description: "I built a Python kinematics solver and five trajectory planners. At the tested configuration, the transform difference from the URDF reference had a numerical norm on the order of 10⁻¹⁴."
+  description: "I derived the screw axes for the Kinova Gen3 from its URDF and wrote the forward and inverse kinematics and five trajectory planners in Python. I used this work as the starting point for my C++ research planner."
   video: "/assets/Circle_Animation.mp4"
   tags: ["Python", "Screw Theory", "Inverse Kinematics", "Trajectory Planning"]
   url: "/projects/robotics.html"

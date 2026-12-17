@@ -11,7 +11,7 @@
 //
 // Bump CACHE when you replace a video or image under the same file name.
 
-const CACHE = 'site-v2';
+const CACHE = 'site-v3';
 const START_PAGES = ['/'];
 const MAX_PAGE_DEPTH = 2;
 // Large originals that pages don't link to are never crawled, so they are not cached.

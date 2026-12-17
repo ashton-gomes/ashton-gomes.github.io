@@ -26,10 +26,10 @@ The goal of this project is a fully autonomous flight with no outside help. The 
 There is no external positioning system, so the drone only knows where it is from its own optical flow odometry.
 
 <div class="metric-grid">
-  <div class="metric"><strong>75 s</strong><span>best autonomous outbound run from takeoff to pad landing</span></div>
-  <div class="metric"><strong>5</strong><span>onboard range sensors, plus downward optical flow</span></div>
-  <div class="metric"><strong>20 Hz</strong><span>sensor logging and setpoint loops</span></div>
-  <div class="metric"><strong>8</strong><span>scan lines used to map the pad's edges</span></div>
+  <div class="metric"><div class="metric-value">75 s</div><span>best autonomous outbound run from takeoff to pad landing</span></div>
+  <div class="metric"><div class="metric-value">5</div><span>onboard range sensors, plus downward optical flow</span></div>
+  <div class="metric"><div class="metric-value">20 Hz</div><span>sensor logging and setpoint loops</span></div>
+  <div class="metric"><div class="metric-value">8</div><span>scan lines used to map the pad's edges</span></div>
 </div>
 
 ---

@@ -1,7 +1,7 @@
 title: Ashton Gomes
 email: ashton.gomes@outlook.com
 description: Mechanical Engineering MS Student · Stony Brook University
-tagline: "I lead vehicle dynamics for Stony Brook Motorsports, where I design suspension parts and build fixtures for our Baja SAE car. My senior design team built a shock dynamometer. In the robotics lab, I develop motion planners for a seven-axis arm."
+tagline: "I'm working on my master's in mechanical engineering at Stony Brook University. As Vehicle Dynamics Lead for Stony Brook Motorsports, I work on the suspension and steering for our Baja SAE car, from the first MATLAB models to fitting and welding the parts in the shop. In the Interacting Robotic Systems Laboratory, I write motion planners in C++ for a seven-axis robotic arm."
 github_url: "https://github.com/ashton-gomes"
 linkedin_url: "https://www.linkedin.com/in/ashton-gomes/"
 resume_url: "/assets/Ashton_Gomes_Resume.pdf" # PDF in 'assets' folder
