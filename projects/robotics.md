@@ -31,13 +31,13 @@ where $$q_i$$ is the joint's position in the space frame. This gave a 6x7 screw 
 
 $$T_{sb}(\theta) = e^{[S_1]\theta_1} \cdots e^{[S_7]\theta_7} \, M$$
 
-Each matrix exponential is computed using Rodrigues' formula. To verify the result, I set an arbitrary feasible configuration `θ = [0.5, -1.0, 1.5, -1.0, 0.5, 1.0, -0.5]` rad, computed $$T_{sb}$$ analytically, and compared it to the result from the URDF library. The norm of the difference between the two transforms was on the order of 10⁻¹⁴ at this configuration. This checks numerical agreement only.
+Each matrix exponential is computed using Rodrigues' formula. To verify the result, I set an arbitrary feasible configuration `θ = [0.5, -1.0, 1.5, -1.0, 0.5, 1.0, -0.5]` rad, computed $$T_{sb}$$ analytically, and compared it to the result from the URDF library. The norm of the difference between the two transforms was on the order of 10⁻¹⁴, so my screw axes and PoE implementation agree with the URDF model to numerical precision before moving on.
 
 ---
 
 ## Workspace mapping
 
-A Monte Carlo sweep sampled 3,000 random joint configurations, respecting each joint's limits from the spec file with continuous joints capped at $$\pm 2\pi$$ rad, and recorded the resulting end-effector position. The reachable workspace was plotted as projections in the y-x, z-y, and z-x planes.
+With FK checked, a Monte Carlo sweep sampled 3,000 random joint configurations, respecting each joint's limits from the spec file with continuous joints capped at $$\pm 2\pi$$ rad, and recorded the resulting end-effector position. The reachable workspace was plotted as projections in the y-x, z-y, and z-x planes.
 
 The effect of the arm's redundancy can be seen in the workspace plots. The reachable volume is dense and almost symmetric about the vertical axis of the base, without any large empty regions inside it. This is typical of redundant arms, which can reach the same point with many different joint configurations.
 

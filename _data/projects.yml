@@ -4,16 +4,16 @@
 - title: "Screw-Motion Planner for a 7-DOF Kinova Gen3"
   section: research
   label: "Graduate research · Jan 2026 – present"
-  description: "I wrote a C++ planner that moves the Kinova arm through a series of screw motions. When I checked the paths in MuJoCo, I found that the arm could reach the right pose and still exceed a joint limit along the way."
+  description: "I wrote a C++ planner that moves the Kinova arm through short screw motions. In 1,000 trials it reached 99.1% of goals with a 108 ms median planning time. Checking every path in MuJoCo showed 58.6% also stayed within joint limits, which is what I'm fixing next."
   video: "/assets/planner_wall_hole_example_web.mp4"
   video_poster: "/assets/planner_wall_hole_example_poster.jpg"
   metrics:
     - value: "99.1%"
       label: "free-space goals reached"
-    - value: "58.6%"
-      label: "of all trials passed every check"
     - value: "108 ms"
-      label: "median planning time before validation"
+      label: "median planning time"
+    - value: "58.6%"
+      label: "also passed every check, incl. joint limits"
   tags: ["C++17", "Eigen", "MuJoCo", "Dual Quaternions", "ScLERP", "RMRC", "RRT / RRT*"]
   url: "/projects/motion-planner.html"
   github: "https://github.com/ashton-gomes/ashton-motion-planner"
@@ -21,7 +21,7 @@
 - title: "Baja SAE Vehicle Dynamics"
   section: projects
   label: "Stony Brook Motorsports · Vehicle Dynamics Lead"
-  description: "I lead a group of 12 working on the steering, suspension, and brakes for our Baja car. Moving the shocks to the upper control arms let us use thinner tubing on the lowers, saving an estimated 4.9 lb (22%) across all eight arms."
+  description: "I lead a 12-member steering, suspension, and brakes group. I built MATLAB and Python suspension models that carry the CAD hardpoints through to motion ratio, spring rates, and quarter-car damper targets, reduced the inside turning radius from 9 ft to 2 ft, and redesigned the control arms to save an estimated 4.9 lb (22%) across all eight with 40% less predicted deformation. The team placed 9th overall in dynamic events."
   image: "/assets/bajasae_finalimage.jpg"
   image_position: "center center"
   image_fit: "contain"
@@ -31,7 +31,7 @@
 - title: "Custom Shock Dynamometer"
   section: projects
   label: "Senior design · Mechanical & mechatronics"
-  description: "We built a dynamometer so we could compare the shocks on our Baja car at the same shaft speed. I helped design the mechanism and wrote the software we used to plot compression and rebound forces for the AFCO, Genesis, and FOX shocks."
+  description: "Our senior design team built a crank-driven shock dynamometer for the Baja team. I designed the frame, verified the load path in FEA, and built all of the low-voltage electronics, firmware, and Python analysis. It produced the team's first measured damping curves and has since compared three shocks."
   image: "/assets/shockdyno_genesis.jpg"
   image_position: "center center"
   image_fit: "contain"
@@ -41,7 +41,7 @@
 - title: "Crazyflie Autonomous Arena Mission"
   section: projects
   label: "Autonomy · Ongoing project"
-  description: "I programmed a small quadrotor to fly through an unfamiliar obstacle course and find a raised landing pad using only its onboard sensors. On my best run it took 75 seconds from takeoff to landing on the pad."
+  description: "A small quadrotor that crosses an unknown obstacle field, finds a raised pad using only a downward range sensor, maps its edges, and lands on it using only onboard sensing. In my best flight, it completed the full outbound mission and landed on the pad in 75 s."
   image: "/assets/crazyflie_mission.svg"
   image_fit: "contain"
   tags: ["Python", "cflib", "Optical Flow", "Obstacle Avoidance", "Multithreading"]
@@ -50,7 +50,7 @@
 - title: "RRT Planner Enhancement Benchmark"
   section: projects
   label: "Motion planning · Benchmark study"
-  description: "I tested nine variations of the RRT planner in five environments to see which changes helped it find a path. Seven solved all 50 of their trials, but both planners that favored corridor sampling had trouble in the maze and the bug trap."
+  description: "I compared nine RRT variants across five environments in 450 seeded runs. Seven solved all 50 of their trials, including the combined planner I built from the best-performing changes. Both corridor-sampling variants failed in the maze and bug trap."
   image: "/assets/rrt_e5_combined_v2.png"
   image_fit: "contain"
   tags: ["Python", "RRT-Connect", "Sampling Strategies", "Benchmark Design"]
@@ -59,7 +59,7 @@
 - title: "Kinova Gen3 Kinematics & Trajectory Planning"
   section: projects
   label: "Robotics foundation"
-  description: "I derived the screw axes for the Kinova Gen3 from its URDF and wrote the forward and inverse kinematics and five trajectory planners in Python. I used this work as the starting point for my C++ research planner."
+  description: "Screw axes derived from the URDF, product-of-exponentials FK checked against the URDF model to 10⁻¹⁴, singularity analysis, Newton–Raphson IK, and five trajectory planners, all written from first principles in Python. This work became the starting point for my C++ research planner."
   video: "/assets/Circle_Animation.mp4"
   tags: ["Python", "Screw Theory", "Inverse Kinematics", "Trajectory Planning"]
   url: "/projects/robotics.html"

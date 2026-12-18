@@ -38,9 +38,11 @@ Apart from MuJoCo's model loading, the planner is my own C++ code. This includes
 
 <div class="metric-grid">
   <div class="metric"><div class="metric-value">5,000</div><span>seeded benchmark trials across five planner/scene conditions</span></div>
-  <div class="metric"><div class="metric-value">99.1%</div><span>goals reached in 1,000 sampled free-space trials</span></div>
-  <div class="metric"><div class="metric-value">58.6%</div><span>of those 1,000 trials passed every check</span></div>
-  <div class="metric"><div class="metric-value">108 ms</div><span>median free-space planning time before validation</span></div>
+  <div class="metric"><div class="metric-value">99.1%</div><span>of random goals reached in free space with sampling (vs. 83.6% for a single direct screw)</span></div>
+  <div class="metric"><div class="metric-value">108 ms</div><span>median planning time, sampled planner in free space</span></div>
+  <div class="metric"><div class="metric-value">0.0026 mm</div><span>median final position error, checked with MuJoCo's own FK</span></div>
+  <div class="metric"><div class="metric-value">0</div><span>collisions detected in 4,736 reached paths under dense playback checks</span></div>
+  <div class="metric"><div class="metric-value">58.6%</div><span>of free-space trials also passed every check, including joint limits</span></div>
 </div>
 
 ---
@@ -166,17 +168,17 @@ I ran 1,000 seeded trials for each of the five conditions below. Trial *i* uses 
 
 ### Discussion of results
 
-In free space, sampling raised the share of goals reached from 83.6% to 99.1% and cut median planning time from 501 to 108 ms. The share of trials passing every check fell from 71.7% to 58.6%.
+Breaking the motion into short screw edges is what makes this approach practical. A single direct screw reaches 83.6% of the reachable goals, and all 164 of its failures were caused by the arm colliding with itself while following that one screw. With the tree, the planner can route around those configurations, which raised the completion rate to 99.1% and cut the median planning time from 501 ms to 108 ms, more than 4× faster. The share of trials that also passed every validation check went the other way, from 71.7% to 58.6%. The cause is joint limits, covered below.
 
 The obstacles did not slow the planner down much. Across the three obstacle scenes, it still reached 94.6–98.5% of goals with median planning times between 102 and 137 ms.
 
-MuJoCo’s forward kinematics gave a median final position error of 0.0026 mm in simulation and an orientation error of about 5 × 10⁻⁶ rad.
+The final accuracy is set by the solver tolerance, and there is no sign of drift. The median final position error is 0.0026 mm in simulation, with an orientation error of about 5 × 10⁻⁶ rad. These values were measured with MuJoCo's own forward kinematics, so they also check that my dual-quaternion FK agrees with MuJoCo's model.
 
 Across all five conditions, sampled playback detected no collisions in the 4,736 reached paths at 240 checks per edge.
 
-### Joint limits during planning
+### Next step: joint-limit-aware RMRC
 
-Validation failed when joint 2, 4 or 6 exceeded its limit partway through a path. The current RMRC update only uses the pseudoinverse and does not yet use the arm's redundant seventh degree of freedom to stay away from those limits. The next step is to project a joint-limit avoidance gradient into the Jacobian null space and to reject edges that go past the limits during planning instead of after it. Both of these changes fit into the existing `followEdge` loop.
+The gap between the reached and fully validated rates is a joint-limit problem, not a collision problem. Validation failed when joint 2, 4, or 6 went past its hard limit partway through a path, even though the arm still reached the correct final pose. The current RMRC update only uses the pseudoinverse and does not yet use the arm's redundant seventh degree of freedom to stay away from those limits. The next step is to project a joint-limit avoidance gradient into the Jacobian null space and to reject edges that go past the limits during planning instead of after it. Both of these changes fit into the existing `followEdge` loop.
 
 ---
 
@@ -215,5 +217,7 @@ Along with the planner, I build and tune C++ / MuJoCo test cases for FLIQC, a th
 ## Summary
 
 - Built a C++ task-space planner where the RRT edges are dual-quaternion screw motions tracked with resolved-motion rate control. All of the algebra, kinematics, and search code was written from scratch on top of Eigen.
-- In 1,000 free-space trials, the sampled planner reached 99.1% of goals and passed every check in 58.6% of trials. Median planning time was 108 ms before validation.
-- Across three obstacle scenes, 94.6–98.5% reached the goal and 49.3–62.4% passed every check. The next controller change is to enforce joint limits during planning.
+- Raised free-space goal completion from 83.6% to 99.1% compared to a single direct screw, with a 108 ms median planning time.
+- Reached 94.6–98.5% completion across three obstacle scenes, with no collisions detected in 4,736 reached paths under independent playback checks.
+- Reached a 0.0026 mm median final position error, checked against MuJoCo's own kinematics.
+- Set up a reproducible 5,000-trial benchmark that separates reached goals from fully validated ones. It showed that 58.6% of free-space trials pass every check, and traced the gap to joint-limit violations, which I'm addressing with null-space joint-limit avoidance in the RMRC update.
